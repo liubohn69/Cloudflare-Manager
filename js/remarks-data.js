@@ -423,8 +423,12 @@ Object.assign(CloudflareManager.prototype, {
             });
 
             // 按账号分组
+            this.renderAccountScopeBar?.();
+            const visibleRemarks = this.selectedAccountScopeKey
+                ? filtered.filter(r => r.accountKey === this.selectedAccountScopeKey)
+                : filtered;
             const grouped = new Map();
-            filtered.forEach(remark => {
+            visibleRemarks.forEach(remark => {
                 const key = remark.accountKey;
                 if (!grouped.has(key)) {
                     grouped.set(key, {

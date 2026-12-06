@@ -1042,3 +1042,88 @@ Object.assign(CloudflareManager.prototype, {
         return JSON.parse(dec.decode(plainBuf));
     }
 });
+
+
+// =====================================================
+// 8. 多账号视角筛选条（5个信息类别统一按账号过滤）
+// =====================================================
+Object.assign(CloudflareManager.prototype, {
+    collectAccountScopeGroups() {
+        const groups = new Map();
+        const addAcc = (acc) => {
+            if (!acc) return;
+            const key = typeof accountIdentity === 'function' ? accountIdentity(acc) : (acc.id || acc.name || '__unknown__');
+            if (key === '__unknown__') return;
+            const name = acc.name || acc.id || '未知账号';
+            if (!groups.has(key)) {
+                groups.set(key, { key, id: acc.id || '', name });
+            } else {
+                const cur = groups.get(key);
+                if (typeof preferAccountName === 'function' && preferAccountName(name, cur.name)) {
+                    cur.name = name;
+                    cur.id = acc.id || cur.id;
+                }
+            }
+        };
+
+        (this.zones || []).forEach(z => addAcc(z.account));
+        (this.workers || []).forEach(w => addAcc(w.account));
+        (this.pages || []).forEach(p => addAcc(p.account));
+        (this.tunnels || []).forEach(t => addAcc(t.account));
+        Object.values(this.remarks || {}).forEach(r => {
+            if (r && r.content && typeof this.resolveRemarkAccount === 'function') {
+                const acc = this.resolveRemarkAccount(r);
+                if (acc && acc.key !== '__unknown__') addAcc({ id: acc.id, name: acc.name });
+            }
+        });
+
+        return Array.from(groups.values()).sort((a, b) => {
+            if (a.key === '__pinned__') return -1;
+            if (b.key === '__pinned__') return 1;
+            return a.name.localeCompare(b.name, 'zh-CN');
+        });
+    },
+
+    renderAccountScopeBar() {
+        const bar = document.getElementById('accountScopeBar');
+        if (!bar) return;
+
+        const groups = this.collectAccountScopeGroups();
+        if (groups.length <= 1) {
+            bar.style.display = 'none';
+            return;
+        }
+
+        if (this.selectedAccountScopeKey && !groups.some(g => g.key === this.selectedAccountScopeKey)) {
+            this.selectedAccountScopeKey = '';
+        }
+
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span class="account-scope-label">👁️ 账号视角:</span>';
+
+        const makePill = (key, label, dotClass = '') => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `account-scope-pill ${(this.selectedAccountScopeKey || '') === key ? 'active' : ''}`;
+            btn.innerHTML = `${dotClass ? `<span class="account-group-dot ${dotClass}"></span>` : ''}<span>${this.escapeHtml(label)}</span>`;
+            btn.addEventListener('click', () => this.setAccountScope(key));
+            return btn;
+        };
+
+        bar.appendChild(makePill('', `全部账号 (${groups.length})`));
+        groups.forEach(g => {
+            const colorClass = this.getAccountColorClass(g.key);
+            bar.appendChild(makePill(g.key, g.name, colorClass));
+        });
+    },
+
+    setAccountScope(key) {
+        this.selectedAccountScopeKey = key || '';
+        this.renderAccountScopeBar();
+        if (this.currentTab === 'dns') this.renderAllRecords();
+        else if (this.currentTab === 'workers') this.renderWorkers();
+        else if (this.currentTab === 'pages') this.renderPages();
+        else if (this.currentTab === 'tunnels') this.renderTunnels();
+        else if (this.currentTab === 'notes') this.renderRemarksList();
+    }
+});

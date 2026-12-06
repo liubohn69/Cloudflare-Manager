@@ -387,6 +387,10 @@ Object.assign(CloudflareManager.prototype, {
         }
 
         // 按账户分组渲染：账户名单独作为分组标题，域名行不再显示账户标签
+        if (this.selectedAccountScopeKey) {
+            zonesToRender = zonesToRender.filter(z => accountIdentity(z.account || {}) === this.selectedAccountScopeKey);
+        }
+        this.renderAccountScopeBar?.();
         const accountGroups = new Map();
         zonesToRender.forEach(zone => {
             const account = zone.account || {};
@@ -851,7 +855,11 @@ Object.assign(CloudflareManager.prototype, {
         }
 
         // 按账号分组：先建立分组容器，再把卡片放进所属账号的容器
-        const workerAccountGroups = this.groupByAccount(filteredWorkers);
+        this.renderAccountScopeBar?.();
+        const visibleWorkers = this.selectedAccountScopeKey
+            ? filteredWorkers.filter(w => accountIdentity(w.account || {}) === this.selectedAccountScopeKey)
+            : filteredWorkers;
+        const workerAccountGroups = this.groupByAccount(visibleWorkers);
         const workerGroupContainers = new Map();
         workerAccountGroups.forEach(group => {
             const { groupDiv, itemsDiv } = this.createAccountGroup(
@@ -861,6 +869,7 @@ Object.assign(CloudflareManager.prototype, {
             list.appendChild(groupDiv);
         });
 
+        filteredWorkers = visibleWorkers;
         filteredWorkers.forEach(worker => {
             const createdDate = worker.created_on ? new Date(worker.created_on).toLocaleDateString('zh-CN') : '-';
             const modifiedDate = worker.modified_on ? new Date(worker.modified_on).toLocaleDateString('zh-CN') : '-';
@@ -1022,7 +1031,11 @@ Object.assign(CloudflareManager.prototype, {
         }
 
         // 按账号分组：先建立分组容器，再把卡片放进所属账号的容器
-        const pageAccountGroups = this.groupByAccount(filteredPages);
+        this.renderAccountScopeBar?.();
+        const visiblePages = this.selectedAccountScopeKey
+            ? filteredPages.filter(p => accountIdentity(p.account || {}) === this.selectedAccountScopeKey)
+            : filteredPages;
+        const pageAccountGroups = this.groupByAccount(visiblePages);
         const pageGroupContainers = new Map();
         pageAccountGroups.forEach(group => {
             const { groupDiv, itemsDiv } = this.createAccountGroup(
@@ -1032,6 +1045,7 @@ Object.assign(CloudflareManager.prototype, {
             list.appendChild(groupDiv);
         });
 
+        filteredPages = visiblePages;
         filteredPages.forEach(page => {
             const createdDate = page.created_on ? new Date(page.created_on).toLocaleDateString('zh-CN') : '-';
             const subdomain = page.subdomain || page.name;
@@ -1237,8 +1251,22 @@ Object.assign(CloudflareManager.prototype, {
             list.appendChild(searchInfo);
         }
 
-        // Tunnel 列表平铺展示，不按账号分组（不显示账户名）
-        filteredTunnels.forEach(tunnel => {
+        // 按账号分组展示（与 Workers / Pages 一致）
+        this.renderAccountScopeBar?.();
+        const visibleTunnels = this.selectedAccountScopeKey
+            ? filteredTunnels.filter(t => accountIdentity(t.account || {}) === this.selectedAccountScopeKey)
+            : filteredTunnels;
+        const tunnelAccountGroups = this.groupByAccount(visibleTunnels);
+        const tunnelGroupContainers = new Map();
+        tunnelAccountGroups.forEach(group => {
+            const { groupDiv, itemsDiv } = this.createAccountGroup(
+                group, 'tunnels', `${group.items.length} 个 Tunnel`
+            );
+            tunnelGroupContainers.set(group.key, itemsDiv);
+            list.appendChild(groupDiv);
+        });
+
+        visibleTunnels.forEach(tunnel => {
             const createdDate = tunnel.created_at ? new Date(tunnel.created_at).toLocaleDateString('zh-CN') : '-';
             // status: healthy=在线, down=离线, degraded=异常, inactive=未连接
             const statusMap = {
@@ -1314,7 +1342,8 @@ Object.assign(CloudflareManager.prototype, {
                 });
             }
 
-            list.appendChild(item);
+            const target = tunnelGroupContainers.get(this.accountGroupKey(tunnel.account));
+            (target || list).appendChild(item);
         });
     }
     ,
