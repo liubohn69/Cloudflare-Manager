@@ -735,7 +735,6 @@ class CloudflareManager {
 
         this.currentAccount = this.accounts.find(a => a.id === accountId);
         this.accountId = null;
-        this.selectedAccountScopeKey = '';
 
         // 瞬间更新名称（不等待获取颜色 ID）
         this.updateHeaderAccountUI();
