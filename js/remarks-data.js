@@ -517,12 +517,12 @@ Object.assign(CloudflareManager.prototype, {
                     const isLong = remark.content.length > 400 || lineCount > 10;
 
                     item.innerHTML = `
-                        <div class="remark-item-header" style="display: flex !important; justify-content: space-between !important; align-items: flex-start !important; gap: 10px !important; margin-bottom: 8px !important;">
-                            <div class="remark-item-title-row" style="flex: 1 !important; display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 4px !important;">
-                                <span class="remark-item-name" style="font-weight: 600 !important; font-size: 14px !important; color: var(--text-main) !important;">${this.escapeHtml(displayName)}</span>
+                        <div class="remark-item-header">
+                            <div class="remark-item-title-row">
+                                <span class="remark-item-name">${this.escapeHtml(displayName)}</span>
                                 ${resourceTagHtml}
                             </div>
-                            <span class="remark-item-date" style="white-space: nowrap !important; font-size: 11px !important; opacity: 0.6 !important;">${dateStr}</span>
+                            <span class="remark-item-date">${dateStr}</span>
                         </div>
                         <div class="remark-item-content markdown-body ${isLong ? 'foldable' : ''}">${renderedContent}</div>
                         ${isLong ? `

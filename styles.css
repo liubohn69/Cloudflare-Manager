@@ -3775,26 +3775,26 @@ textarea::placeholder {
    浠呰鐩栬皟鑹叉澘鍙橀噺锛涘皯鏁扮‖缂栫爜鏆楄壊鍦ㄤ笅鏂瑰崟鐙鐞?
    ===================================================== */
 :root[data-theme="light"] {
-  --bg-dark: #FFFFFF;
-  --bg-card: #F6F8FA;
-  --bg-hover: #EAEFF5;
+  --bg-dark: #F3F5F9;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F1F5F9;
   --bg-input: #FFFFFF;
 
-  --text-primary: #1F2328;
-  --text-secondary: #57606A;
-  --text-muted: #848D97;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
 
-  --success: #1A7F37;
-  --warning: #9A6700;
-  --danger: #CF222E;
-  --info: #0969DA;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --info: #2563EB;
 
-  --border: #D0D7DE;
-  --border-light: #D8DEE4;
+  --border: #E2E8F0;
+  --border-light: #CBD5E1;
 
-  --shadow-sm: 0 1px 2px rgba(27, 31, 36, 0.08);
-  --shadow-md: 0 4px 12px rgba(27, 31, 36, 0.12);
-  --shadow-lg: 0 8px 24px rgba(27, 31, 36, 0.16);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.12);
 }
 
 /* 浜壊涓嬪皯鏁板啓姝婚鑹查渶鍗曠嫭瑕嗙洊 */
@@ -4541,4 +4541,943 @@ textarea::placeholder {
 .zone-record-count {
   padding: 2px 5px;
   font-size: 10px;
+}
+
+/* =====================================================
+   Modern UI Polish (Light & Dark 统一质感升级)
+   ===================================================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  padding: 14px 16px;
+}
+
+/* 顶部导航栏 */
+.header {
+  padding: 6px 2px 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header-account-badge {
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-account-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 130, 31, 0.45);
+  color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* 顶部 Tab 分段栏 */
+.tabs-section {
+  margin-bottom: 14px;
+}
+
+.tabs {
+  height: 42px;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab {
+  position: relative;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.tab + .tab::before {
+  content: '';
+  position: absolute;
+  left: -2.5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 16px;
+  background: var(--border-light);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.tab.active::before,
+.tab.active + .tab::before,
+.tab:hover::before,
+.tab:hover + .tab::before {
+  opacity: 0;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #F6821F 0%, #FB923C 100%);
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(246, 130, 31, 0.28);
+}
+
+/* 主内容容器 */
+.dns-section,
+.workers-section,
+.pages-section,
+.tunnels-section,
+.notes-section-main {
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dns-header,
+.workers-header,
+.pages-header,
+.tunnels-header,
+.notes-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dns-header h2,
+.workers-header h2,
+.pages-header h2,
+.tunnels-header h2,
+.notes-header h2 {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* 输入框与搜索框 */
+input[type="text"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+  border-radius: 8px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(246, 130, 31, 0.14);
+}
+
+/* 按钮质感 */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #F6821F 0%, #FB923C 100%);
+  box-shadow: 0 2px 6px rgba(246, 130, 31, 0.26);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(246, 130, 31, 0.34);
+}
+
+.btn-secondary {
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-light);
+}
+
+/* 账号分组标题条 */
+.account-group-header,
+.dns-account-group-header {
+  padding: 9px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border-color: var(--border);
+  transition: all var(--transition-fast);
+}
+
+.account-group-dot {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.account-group-title,
+.dns-account-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.account-group-count,
+.dns-account-group-count {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.account-group-items {
+  gap: 10px;
+}
+
+/* Workers / Pages / Tunnels 卡片 */
+.worker-item,
+.page-item,
+.tunnel-item {
+  padding: 10px 12px;
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.worker-item:hover,
+.page-item:hover,
+.tunnel-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 130, 31, 0.5);
+  box-shadow: var(--shadow-md);
+}
+
+.worker-icon,
+.page-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, rgba(99, 102, 241, 0.08) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.worker-name,
+.page-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.worker-meta,
+.page-meta {
+  font-size: 11px;
+  margin-top: 3px;
+  opacity: 0.85;
+}
+
+/* DNS 域名分组卡片 */
+.zone-group {
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.zone-group:hover {
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+/* 亮色模式专项精细调优 */
+:root[data-theme="light"] .tabs {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .tab:not(.active):hover {
+  background: #F1F5F9;
+}
+
+:root[data-theme="light"] .dns-section,
+:root[data-theme="light"] .workers-section,
+:root[data-theme="light"] .pages-section,
+:root[data-theme="light"] .tunnels-section,
+:root[data-theme="light"] .notes-section-main {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .dns-header,
+:root[data-theme="light"] .workers-header,
+:root[data-theme="light"] .pages-header,
+:root[data-theme="light"] .tunnels-header,
+:root[data-theme="light"] .notes-header {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+}
+
+:root[data-theme="light"] .account-group-header,
+:root[data-theme="light"] .dns-account-group-header {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+:root[data-theme="light"] .account-group-header:hover,
+:root[data-theme="light"] .dns-account-group-header:hover {
+  background: #F1F5F9;
+  border-color: rgba(246, 130, 31, 0.45);
+}
+
+:root[data-theme="light"] .account-group-count {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  color: #64748B;
+}
+
+:root[data-theme="light"] .worker-item,
+:root[data-theme="light"] .page-item,
+:root[data-theme="light"] .tunnel-item {
+  background: #FFFFFF;
+  border-color: #E5E9F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .worker-item:hover,
+:root[data-theme="light"] .page-item:hover,
+:root[data-theme="light"] .tunnel-item:hover {
+  background: #FFFDFB;
+  border-color: rgba(246, 130, 31, 0.55);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme="light"] .icon-btn,
+:root[data-theme="light"] .btn-secondary {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+}
+
+:root[data-theme="light"] .icon-btn:hover,
+:root[data-theme="light"] .btn-secondary:hover {
+  background: #FFF7ED;
+}
+
+/* 顶部功能图标按钮：语义配色 */
+#globalSearchBtn {
+  color: #60A5FA;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+#globalSearchBtn:hover {
+  color: #93C5FD;
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+#exportBtn {
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+#exportBtn:hover {
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+#exportAllBtn {
+  color: #A78BFA;
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.28);
+}
+#exportAllBtn:hover {
+  color: #C4B5FD;
+  background: rgba(139, 92, 246, 0.24);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+#openBackupDirBtn {
+  color: #FBBF24;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+#openBackupDirBtn:hover {
+  color: #FCD34D;
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+#refreshBtn {
+  color: #FB923C;
+  background: rgba(246, 130, 31, 0.14);
+  border-color: rgba(246, 130, 31, 0.28);
+}
+#refreshBtn:hover {
+  color: #FDBA74;
+  background: rgba(246, 130, 31, 0.24);
+  border-color: rgba(251, 146, 60, 0.55);
+}
+
+#themeToggleBtn {
+  color: #FBBF24;
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.28);
+}
+#themeToggleBtn:hover {
+  color: #FDE047;
+  background: rgba(250, 204, 21, 0.24);
+  border-color: rgba(250, 204, 21, 0.55);
+}
+
+/* 亮色模式下 6 个顶部图标配色（柔和浅底 + 清晰彩标） */
+:root[data-theme="light"] #globalSearchBtn {
+  color: #2563EB;
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+}
+:root[data-theme="light"] #globalSearchBtn:hover {
+  color: #1D4ED8;
+  background: #DBEAFE;
+  border-color: #60A5FA;
+}
+
+:root[data-theme="light"] #exportBtn {
+  color: #059669;
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+}
+:root[data-theme="light"] #exportBtn:hover {
+  color: #047857;
+  background: #D1FAE5;
+  border-color: #34D399;
+}
+
+:root[data-theme="light"] #exportAllBtn {
+  color: #7C3AED;
+  background: #F5F3FF;
+  border-color: #DDD6FE;
+}
+:root[data-theme="light"] #exportAllBtn:hover {
+  color: #6D28D9;
+  background: #EDE9FE;
+  border-color: #A78BFA;
+}
+
+:root[data-theme="light"] #openBackupDirBtn {
+  color: #D97706;
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+:root[data-theme="light"] #openBackupDirBtn:hover {
+  color: #B45309;
+  background: #FEF3C7;
+  border-color: #FBBF24;
+}
+
+:root[data-theme="light"] #refreshBtn {
+  color: #EA580C;
+  background: #FFF7ED;
+  border-color: #FED7AA;
+}
+:root[data-theme="light"] #refreshBtn:hover {
+  color: #C2410C;
+  background: #FFEDD5;
+  border-color: #FB923C;
+}
+
+:root[data-theme="light"] #themeToggleBtn {
+  color: #4F46E5;
+  background: #EEF2FF;
+  border-color: #C7D2FE;
+}
+:root[data-theme="light"] #themeToggleBtn:hover {
+  color: #4338CA;
+  background: #E0E7FF;
+  border-color: #818CF8;
+}
+
+/* 暗色模式专项精细调优 */
+:root:not([data-theme="light"]) .worker-item,
+:root:not([data-theme="light"]) .page-item,
+:root:not([data-theme="light"]) .tunnel-item {
+  background: rgba(26, 35, 50, 0.85);
+}
+
+:root:not([data-theme="light"]) .worker-item:hover,
+:root:not([data-theme="light"]) .page-item:hover,
+:root:not([data-theme="light"]) .tunnel-item:hover {
+  background: #223044;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================================================
+   全站 UI 统一（参照域名页面 / DNS 标签页风格）
+   ===================================================== */
+
+/* ---------- Tunnel 区域：与 DNS / Workers / Pages 相同的卡片容器 ---------- */
+.tunnels-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  gap: 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.tunnel-settings-panel {
+  padding: var(--spacing-md);
+  gap: var(--spacing-md);
+  background: rgba(13, 17, 23, 0.35);
+  border-bottom: 1px solid var(--border);
+}
+
+.tunnel-settings-panel > .card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tunnel-intro {
+  gap: 12px;
+}
+
+.tunnel-intro .tunnel-icon {
+  color: #4C9DFF;
+}
+
+.tunnel-intro .tunnel-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.tunnel-intro-content h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.tunnel-intro-content p {
+  font-size: 12px;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.tunnel-features {
+  gap: 6px 12px;
+}
+
+.tunnel-features li {
+  font-size: 12px;
+}
+
+.tunnel-open h3,
+.tunnel-config-hint h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.tunnel-open .form-group {
+  margin-bottom: 10px;
+}
+
+.tunnel-open .form-actions {
+  gap: var(--spacing-sm);
+}
+
+.tunnel-config-hint ol {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+:root[data-theme="light"] .tunnel-settings-panel {
+  background: #F8FAFC;
+}
+
+:root[data-theme="light"] .tunnel-settings-panel > .card {
+  background: #FFFFFF;
+  border-color: #E5E9F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+:root:not([data-theme="light"]) .tunnel-settings-panel > .card {
+  background: rgba(26, 35, 50, 0.85);
+}
+
+/* Tunnel 账号分组跨列，与 Workers / Pages 一致 */
+.tunnels-list > .account-group {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ---------- 账号分组标题统一间距 ---------- */
+.account-group-header {
+  margin-bottom: 10px;
+}
+
+/* ---------- 删除按钮基础样式（补齐 Workers / Pages 缺失的按钮外观） ---------- */
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.delete-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+:root[data-theme="light"] .delete-btn {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+}
+
+/* ---------- 备注（笔记）页面：对齐域名页面的分组与卡片 ---------- */
+.remarks-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.remarks-group:last-child {
+  margin-bottom: 0;
+}
+
+.remarks-group-header {
+  padding: 9px 14px;
+  margin-bottom: 10px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.remarks-group-header:hover {
+  background: var(--bg-input);
+  border-color: var(--primary);
+}
+
+.remarks-group-header-left {
+  min-width: 0;
+  gap: var(--spacing-sm);
+}
+
+.remarks-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remarks-group-count {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .remarks-group-header {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+:root[data-theme="light"] .remarks-group-header:hover {
+  background: #F1F5F9;
+  border-color: rgba(246, 130, 31, 0.45);
+}
+
+:root[data-theme="light"] .remarks-group-count {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  color: #64748B;
+}
+
+.remark-list-item {
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.remark-list-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 130, 31, 0.5);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-theme="light"] .remark-list-item {
+  background: #FFFFFF;
+  border-color: #E5E9F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .remark-list-item:hover {
+  background: #FFFDFB;
+  border-color: rgba(246, 130, 31, 0.55);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+}
+
+:root:not([data-theme="light"]) .remark-list-item {
+  background: rgba(26, 35, 50, 0.85);
+}
+
+:root:not([data-theme="light"]) .remark-list-item:hover {
+  background: #223044;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.remark-item-header {
+  gap: 10px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+
+.remark-item-title-row {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.remark-item-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remark-item-date {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.remark-item-content {
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.remark-type-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.remark-sync-hint {
+  margin-left: 0;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.remark-item-tags {
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.remark-item-tag {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.remark-item-actions {
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.remark-item-actions .btn-sm {
+  padding: 3px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+.remark-item-actions .btn-sm:hover {
+  transform: none;
+  background: var(--bg-hover);
+  border-color: var(--border-light);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+.remark-item-actions .btn-danger {
+  color: var(--danger);
+  border-color: var(--border);
+  background: var(--bg-input);
+}
+
+.remark-item-actions .btn-danger:hover {
+  background: rgba(248, 81, 73, 0.15);
+  border-color: rgba(248, 81, 73, 0.45);
+  color: var(--danger);
+}
+
+:root[data-theme="light"] .remark-item-actions .btn-sm {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+}
+
+:root[data-theme="light"] .remark-item-actions .btn-sm:hover {
+  background: #F8FAFC;
+}
+
+:root[data-theme="light"] .remark-item-actions .btn-danger:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+/* ---------- 备注页头部统计胶囊：对齐账号分组计数胶囊 ---------- */
+.notes-stats-inline {
+  gap: 6px;
+}
+
+.notes-stat-inline {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+.notes-stat-inline span:first-child {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.notes-stat-inline:first-child {
+  min-width: 0;
+  padding-left: 9px;
+  padding-right: 9px;
+  text-align: left;
+}
+
+:root[data-theme="light"] .notes-stat-inline {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+}
+
+:root[data-theme="light"] .notes-stat-inline span:first-child {
+  color: #475569;
+}
+
+/* 列表操作按钮常显（与 DNS 记录行操作一致），并补齐边框样式 */
+.worker-actions,
+.page-actions,
+.tunnel-actions {
+  opacity: 1;
+}
+
+.worker-url-btn,
+.page-url-btn,
+.worker-actions a,
+.page-actions a {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.worker-url-btn:hover,
+.page-url-btn:hover,
+.worker-actions a:hover,
+.page-actions a:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+:root[data-theme="light"] .worker-url-btn,
+:root[data-theme="light"] .page-url-btn,
+:root[data-theme="light"] .worker-actions a,
+:root[data-theme="light"] .page-actions a {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+}
+
+:root[data-theme="light"] .worker-url-btn:hover,
+:root[data-theme="light"] .page-url-btn:hover,
+:root[data-theme="light"] .worker-actions a:hover,
+:root[data-theme="light"] .page-actions a:hover {
+  background: #FFF7ED;
+  border-color: rgba(246, 130, 31, 0.55);
+}
+
+/* Tab 文案不换行，避免窄窗口下首个标签折行 */
+.tab {
+  white-space: nowrap;
 }

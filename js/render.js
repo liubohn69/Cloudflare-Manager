@@ -595,15 +595,21 @@ Object.assign(CloudflareManager.prototype, {
 
     // 全部展开/折叠
     toggleAllZones() {
-        const total = this.zones.length;
-        const allCollapsed = total > 0 && this.collapsedZones.size >= total;
+        const uniqueZoneNames = new Set(this.zones.map(z => z.name));
+        const allCollapsed = uniqueZoneNames.size > 0 &&
+            [...uniqueZoneNames].every(name => this.collapsedZones.has(name));
 
         if (allCollapsed) {
-            // 全部展开
+            // 全部展开（同时展开已折叠的 DNS 账号分组，避免点了没反应）
             this.collapsedZones.clear();
+            if (this.collapsedAccountGroups) {
+                for (const key of [...this.collapsedAccountGroups]) {
+                    if (key.startsWith('dns:')) this.collapsedAccountGroups.delete(key);
+                }
+            }
         } else {
             // 全部折叠
-            this.collapsedZones = new Set(this.zones.map(z => z.name));
+            this.collapsedZones = new Set(uniqueZoneNames);
         }
 
         this.renderAllRecords();
@@ -616,8 +622,9 @@ Object.assign(CloudflareManager.prototype, {
         const btn = document.getElementById('toggleAllBtn');
         if (!btn) return;
 
-        const total = this.zones.length;
-        const allCollapsed = total > 0 && this.collapsedZones.size >= total;
+        const uniqueZoneNames = new Set(this.zones.map(z => z.name));
+        const allCollapsed = uniqueZoneNames.size > 0 &&
+            [...uniqueZoneNames].every(name => this.collapsedZones.has(name));
         const icon = allCollapsed ? '▼' : '▲';
         const label = allCollapsed ? '全部展开' : '全部折叠';
 
