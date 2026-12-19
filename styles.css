@@ -5486,6 +5486,68 @@ textarea:focus {
   border-color: rgba(246, 130, 31, 0.55);
 }
 
+/* ---------- 资源卡片背景色：按类型着淡色渐变底 ---------- */
+/* Workers：琥珀 */
+.worker-item {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.05) 60%, rgba(245, 158, 11, 0.02) 100%);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.worker-item:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0.08) 60%, rgba(245, 158, 11, 0.03) 100%);
+}
+
+/* Pages：紫 */
+.page-item {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0.05) 60%, rgba(139, 92, 246, 0.02) 100%);
+  border-color: rgba(139, 92, 246, 0.28);
+}
+
+.page-item:hover {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.26) 0%, rgba(139, 92, 246, 0.08) 60%, rgba(139, 92, 246, 0.03) 100%);
+}
+
+/* Tunnel：玫红 */
+.tunnel-item {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.16) 0%, rgba(236, 72, 153, 0.05) 60%, rgba(236, 72, 153, 0.02) 100%);
+  border-color: rgba(236, 72, 153, 0.28);
+}
+
+.tunnel-item:hover {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.26) 0%, rgba(236, 72, 153, 0.08) 60%, rgba(236, 72, 153, 0.03) 100%);
+}
+
+/* 亮色主题：底色更淡，保证正文可读 */
+:root[data-theme="light"] .worker-item {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(217, 119, 6, 0.025) 55%, #FFFFFF 100%);
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+:root[data-theme="light"] .worker-item:hover {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.17) 0%, rgba(217, 119, 6, 0.04) 55%, #FFFFFF 100%);
+  border-color: rgba(217, 119, 6, 0.5);
+}
+
+:root[data-theme="light"] .page-item {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(124, 58, 237, 0.025) 55%, #FFFFFF 100%);
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+:root[data-theme="light"] .page-item:hover {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.17) 0%, rgba(124, 58, 237, 0.04) 55%, #FFFFFF 100%);
+  border-color: rgba(124, 58, 237, 0.5);
+}
+
+:root[data-theme="light"] .tunnel-item {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.1) 0%, rgba(219, 39, 119, 0.025) 55%, #FFFFFF 100%);
+  border-color: rgba(219, 39, 119, 0.2);
+}
+
+:root[data-theme="light"] .tunnel-item:hover {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.17) 0%, rgba(219, 39, 119, 0.04) 55%, #FFFFFF 100%);
+  border-color: rgba(219, 39, 119, 0.5);
+}
+
 /* =====================================================
    Resource Card Type Colors - Workers/Pages/Tunnel 资源卡片按类型着色
    ===================================================== */
@@ -5505,7 +5567,6 @@ textarea:focus {
 .worker-item:hover {
   border-color: rgba(var(--res-accent-rgb), 0.5);
 }
-
 .worker-item .remark-btn.has-remark {
   background: rgba(var(--res-accent-rgb), 0.15);
   border-color: rgba(var(--res-accent-rgb), 0.5);
