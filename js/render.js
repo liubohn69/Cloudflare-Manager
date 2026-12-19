@@ -799,8 +799,8 @@ Object.assign(CloudflareManager.prototype, {
                         <span class="account-group-toggle">${CF_ICONS.chevron(14)}</span>
                         <span class="account-group-dot ${colorClass}"></span>
                         <span class="account-group-title">${this.escapeHtml(group.name)}</span>
+                        <span class="account-group-count">${this.escapeHtml(countLabel)}</span>
                     </div>
-                    <span class="account-group-count">${this.escapeHtml(countLabel)}</span>
                 </div>
             `;
 

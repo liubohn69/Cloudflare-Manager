@@ -551,10 +551,11 @@
                 <div class="notes-header-left">
                     <h2>资源备注</h2>
                     <div class="notes-stats-inline">
-                        <span class="notes-stat-inline"><span id="zoneRemarksCount">0</span> 域名</span>
-                        <span class="notes-stat-inline"><span id="dnsRemarksCount">0</span> DNS</span>
-                        <span class="notes-stat-inline"><span id="workerRemarksCount">0</span> Workers</span>
-                        <span class="notes-stat-inline"><span id="pageRemarksCount">0</span> Pages</span>
+                        <span class="notes-stat-inline notes-stat-zone"><span id="zoneRemarksCount">0</span> 域名</span>
+                        <span class="notes-stat-inline notes-stat-dns"><span id="dnsRemarksCount">0</span> DNS</span>
+                        <span class="notes-stat-inline notes-stat-worker"><span id="workerRemarksCount">0</span> Workers</span>
+                        <span class="notes-stat-inline notes-stat-page"><span id="pageRemarksCount">0</span> Pages</span>
+                        <span class="notes-stat-inline notes-stat-tunnel"><span id="tunnelRemarksCount">0</span> Tunnel</span>
                     </div>
                 </div>
                 <div class="dns-header-actions">
@@ -567,6 +568,7 @@
                         <option value="dns">DNS记录</option>
                         <option value="worker">Workers</option>
                         <option value="page">Pages</option>
+                        <option value="tunnel">Tunnel</option>
                     </select>
                     <button id="exportRemarksBtn" class="btn-secondary btn-sm" title="导出备注">
                         📤 导出

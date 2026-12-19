@@ -297,6 +297,13 @@ Object.assign(CloudflareManager.prototype, {
                     accountName = page.account.name;
                     accountId = page.account.id;
                 }
+            } else if (type === 'tunnel') {
+                const searchId = (id || '').toLowerCase().trim();
+                const tunnel = (this.tunnels || []).find(t => (t.id || '').toLowerCase() === searchId);
+                if (tunnel && tunnel.account) {
+                    accountName = tunnel.account.name;
+                    accountId = tunnel.account.id;
+                }
             }
     
             // 2. 锁定目标及其所属账户信息（用于后续持久化）
@@ -310,7 +317,7 @@ Object.assign(CloudflareManager.prototype, {
             };
     
             // 设置弹窗标题
-            const typeLabels = { 'zone': '域名', 'dns': 'DNS 记录', 'worker': 'Worker', 'page': 'Page' };
+            const typeLabels = { 'zone': '域名', 'dns': 'DNS 记录', 'worker': 'Worker', 'page': 'Page', 'tunnel': 'Tunnel' };
             document.getElementById('remarkModalTitle').textContent =
                 this.hasRemark(type, id) ? '编辑备注' : '添加备注';
     

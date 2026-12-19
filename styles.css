@@ -3678,6 +3678,15 @@ textarea::placeholder {
   min-width: 0;
 }
 
+/* 账号统计胶囊紧跟账号名，不再顶到行尾 */
+.account-group-header-left .account-group-count {
+  margin-left: 2px;
+}
+
+.account-group-header-left .account-group-title {
+  min-width: 0;
+}
+
 .account-group-toggle {
   display: inline-flex;
   align-items: center;
@@ -5476,6 +5485,303 @@ textarea:focus {
   background: #FFF7ED;
   border-color: rgba(246, 130, 31, 0.55);
 }
+
+/* =====================================================
+   Resource Card Type Colors - Workers/Pages/Tunnel 资源卡片按类型着色
+   ===================================================== */
+
+/* Workers：琥珀色 */
+.worker-item {
+  --res-accent: #F59E0B;
+  --res-accent-rgb: 245, 158, 11;
+}
+
+.worker-item .worker-icon {
+  background: rgba(var(--res-accent-rgb), 0.14);
+  border-color: rgba(var(--res-accent-rgb), 0.34);
+  color: var(--res-accent);
+}
+
+.worker-item:hover {
+  border-color: rgba(var(--res-accent-rgb), 0.5);
+}
+
+.worker-item .remark-btn.has-remark {
+  background: rgba(var(--res-accent-rgb), 0.15);
+  border-color: rgba(var(--res-accent-rgb), 0.5);
+  color: var(--res-accent);
+}
+
+.worker-item .remark-btn.has-remark:hover {
+  background: var(--res-accent);
+  color: #FFFFFF;
+}
+
+/* Pages：紫色 */
+.page-item {
+  --res-accent: #8B5CF6;
+  --res-accent-rgb: 139, 92, 246;
+}
+
+.page-item .page-icon {
+  background: rgba(var(--res-accent-rgb), 0.14);
+  border-color: rgba(var(--res-accent-rgb), 0.34);
+  color: var(--res-accent);
+}
+
+.page-item:hover {
+  border-color: rgba(var(--res-accent-rgb), 0.5);
+}
+
+.page-item .remark-btn.has-remark {
+  background: rgba(var(--res-accent-rgb), 0.15);
+  border-color: rgba(var(--res-accent-rgb), 0.5);
+  color: var(--res-accent);
+}
+
+.page-item .remark-btn.has-remark:hover {
+  background: var(--res-accent);
+  color: #FFFFFF;
+}
+
+/* Tunnel：玫红色（在线状态仍以绿色标识连接情况） */
+.tunnel-item {
+  --res-accent: #EC4899;
+  --res-accent-rgb: 236, 72, 153;
+}
+
+.tunnel-item .tunnel-icon {
+  background: rgba(var(--res-accent-rgb), 0.14);
+  border-color: rgba(var(--res-accent-rgb), 0.34);
+  color: var(--res-accent);
+}
+
+/* Tunnel 在线态图标保持绿色（连接状态优先于类型色） */
+.tunnel-item .tunnel-icon.tunnel-icon-online {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.32);
+  color: #22C55E;
+}
+
+.tunnel-item:hover {
+  border-color: rgba(var(--res-accent-rgb), 0.5);
+}
+
+.tunnel-item .remark-btn.has-remark {
+  background: rgba(var(--res-accent-rgb), 0.15);
+  border-color: rgba(var(--res-accent-rgb), 0.5);
+  color: var(--res-accent);
+}
+
+.tunnel-item .remark-btn.has-remark:hover {
+  background: var(--res-accent);
+  color: #FFFFFF;
+}
+
+/* 亮色主题：使用更深一档的色值，保证浅底上的对比度 */
+:root[data-theme="light"] .worker-item {
+  --res-accent: #D97706;
+  --res-accent-rgb: 217, 119, 6;
+}
+
+:root[data-theme="light"] .page-item {
+  --res-accent: #7C3AED;
+  --res-accent-rgb: 124, 58, 237;
+}
+
+:root[data-theme="light"] .tunnel-item {
+  --res-accent: #DB2777;
+  --res-accent-rgb: 219, 39, 119;
+}
+
+:root[data-theme="light"] .worker-item .worker-icon,
+:root[data-theme="light"] .page-item .page-icon,
+:root[data-theme="light"] .tunnel-item .tunnel-icon {
+  background: rgba(var(--res-accent-rgb), 0.1);
+  border-color: rgba(var(--res-accent-rgb), 0.28);
+  color: var(--res-accent);
+}
+
+/* Tunnel 在线态图标保持绿色，仅边框微调 */
+:root[data-theme="light"] .tunnel-item .tunnel-icon.tunnel-icon-online {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.32);
+  color: #16A34A;
+}
+
+/* =====================================================
+   Remark Card Type Colors - 备注卡片按资源类型着色
+   通过卡片 data-remark-type 区分 域名/DNS/Workers/Pages/Tunnel
+   ===================================================== */
+.remark-list-item {
+  --remark-accent: #3B82F6;
+  --remark-accent-rgb: 59, 130, 246;
+  --remark-card-bg: var(--bg-card);
+  position: relative;
+  border-left: 3px solid var(--remark-accent);
+}
+
+/* 深色主题：卡片底色融入类型色，悬浮时提亮 */
+:root:not([data-theme="light"]) .remark-list-item[data-remark-type] {
+  background: linear-gradient(135deg, rgba(var(--remark-accent-rgb), 0.16) 0%, rgba(26, 35, 50, 0.88) 58%);
+  border-color: rgba(var(--remark-accent-rgb), 0.32);
+  border-left-color: var(--remark-accent);
+}
+
+:root:not([data-theme="light"]) .remark-list-item[data-remark-type]:hover {
+  background: linear-gradient(135deg, rgba(var(--remark-accent-rgb), 0.24) 0%, #223044 58%);
+  border-color: rgba(var(--remark-accent-rgb), 0.55);
+  border-left-color: var(--remark-accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* 亮色主题：淡色底 + 类型色左边框，悬浮加深底色 */
+:root[data-theme="light"] .remark-list-item[data-remark-type] {
+  background: linear-gradient(135deg, rgba(var(--remark-accent-rgb), 0.09) 0%, #FFFFFF 60%);
+  border-color: rgba(var(--remark-accent-rgb), 0.26);
+  border-left-color: var(--remark-accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .remark-list-item[data-remark-type]:hover {
+  background: linear-gradient(135deg, rgba(var(--remark-accent-rgb), 0.16) 0%, #FFFFFF 60%);
+  border-color: rgba(var(--remark-accent-rgb), 0.5);
+  border-left-color: var(--remark-accent);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* 折叠渐隐遮罩改用卡片底色变量，避免有色卡片露出白块 */
+.remark-item-content.foldable::after {
+  background: linear-gradient(transparent, var(--remark-card-bg));
+}
+
+/* 类型配色：域名 蓝 / DNS 青绿 / Workers 琥珀 / Pages 紫 / Tunnel 玫红 */
+.remark-list-item[data-remark-type="zone"] {
+  --remark-accent: #3B82F6;
+  --remark-accent-rgb: 59, 130, 246;
+  --remark-card-bg: #1b2637;
+}
+.remark-list-item[data-remark-type="dns"] {
+  --remark-accent: #14B8A6;
+  --remark-accent-rgb: 20, 184, 166;
+  --remark-card-bg: #16292f;
+}
+.remark-list-item[data-remark-type="worker"] {
+  --remark-accent: #F59E0B;
+  --remark-accent-rgb: 245, 158, 11;
+  --remark-card-bg: #2a2520;
+}
+.remark-list-item[data-remark-type="page"] {
+  --remark-accent: #8B5CF6;
+  --remark-accent-rgb: 139, 92, 246;
+  --remark-card-bg: #221f37;
+}
+.remark-list-item[data-remark-type="tunnel"] {
+  --remark-accent: #EC4899;
+  --remark-accent-rgb: 236, 72, 153;
+  --remark-card-bg: #2c1c2b;
+}
+
+:root[data-theme="light"] .remark-list-item[data-remark-type="zone"] {
+  --remark-accent: #2563EB;
+  --remark-accent-rgb: 37, 99, 235;
+  --remark-card-bg: #F5F8FF;
+}
+:root[data-theme="light"] .remark-list-item[data-remark-type="dns"] {
+  --remark-accent: #0D9488;
+  --remark-accent-rgb: 13, 148, 136;
+  --remark-card-bg: #F0FBF9;
+}
+:root[data-theme="light"] .remark-list-item[data-remark-type="worker"] {
+  --remark-accent: #D97706;
+  --remark-accent-rgb: 217, 119, 6;
+  --remark-card-bg: #FFF9EE;
+}
+:root[data-theme="light"] .remark-list-item[data-remark-type="page"] {
+  --remark-accent: #7C3AED;
+  --remark-accent-rgb: 124, 58, 237;
+  --remark-card-bg: #F7F3FF;
+}
+:root[data-theme="light"] .remark-list-item[data-remark-type="tunnel"] {
+  --remark-accent: #DB2777;
+  --remark-accent-rgb: 219, 39, 119;
+  --remark-card-bg: #FDF2F8;
+}
+
+/* 类型标签：随卡片类型着色 */
+.remark-list-item[data-remark-type] .remark-type-tag {
+  background: rgba(var(--remark-accent-rgb), 0.16);
+  border-color: rgba(var(--remark-accent-rgb), 0.38);
+  color: var(--remark-accent);
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .remark-list-item[data-remark-type] .remark-type-tag {
+  background: rgba(var(--remark-accent-rgb), 0.1);
+  border-color: rgba(var(--remark-accent-rgb), 0.32);
+  color: var(--remark-accent);
+}
+
+/* 卡片内标签、展开按钮同样沿用类型色点缀 */
+.remark-list-item[data-remark-type] .remark-item-tag {
+  background: rgba(var(--remark-accent-rgb), 0.12);
+  border-color: rgba(var(--remark-accent-rgb), 0.28);
+  color: var(--remark-accent);
+}
+
+.remark-list-item[data-remark-type] .remark-content-toggle {
+  color: var(--remark-accent);
+}
+
+/* 备注页头部统计胶囊：按类型着色 */
+.notes-stat-inline {
+  --remark-accent: #64748B;
+  --remark-accent-rgb: 100, 116, 139;
+  border-color: rgba(var(--remark-accent-rgb), 0.3);
+}
+
+.notes-stat-inline span:first-child {
+  color: var(--remark-accent);
+}
+
+.notes-stat-inline.notes-stat-zone {
+  --remark-accent: #3B82F6;
+  --remark-accent-rgb: 59, 130, 246;
+}
+.notes-stat-inline.notes-stat-dns {
+  --remark-accent: #14B8A6;
+  --remark-accent-rgb: 20, 184, 166;
+}
+.notes-stat-inline.notes-stat-worker {
+  --remark-accent: #F59E0B;
+  --remark-accent-rgb: 245, 158, 11;
+}
+.notes-stat-inline.notes-stat-page {
+  --remark-accent: #8B5CF6;
+  --remark-accent-rgb: 139, 92, 246;
+}
+.notes-stat-inline.notes-stat-tunnel {
+  --remark-accent: #EC4899;
+  --remark-accent-rgb: 236, 72, 153;
+}
+
+:root:not([data-theme="light"]) .notes-stat-inline[class*="notes-stat-"] {
+  background: rgba(var(--remark-accent-rgb), 0.14);
+  border-color: rgba(var(--remark-accent-rgb), 0.35);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .notes-stat-inline[class*="notes-stat-"] {
+  background: rgba(var(--remark-accent-rgb), 0.08);
+  border-color: rgba(var(--remark-accent-rgb), 0.3);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .notes-stat-inline.notes-stat-zone { --remark-accent: #2563EB; --remark-accent-rgb: 37, 99, 235; }
+:root[data-theme="light"] .notes-stat-inline.notes-stat-dns { --remark-accent: #0D9488; --remark-accent-rgb: 13, 148, 136; }
+:root[data-theme="light"] .notes-stat-inline.notes-stat-worker { --remark-accent: #D97706; --remark-accent-rgb: 217, 119, 6; }
+:root[data-theme="light"] .notes-stat-inline.notes-stat-page { --remark-accent: #7C3AED; --remark-accent-rgb: 124, 58, 237; }
+:root[data-theme="light"] .notes-stat-inline.notes-stat-tunnel { --remark-accent: #DB2777; --remark-accent-rgb: 219, 39, 119; }
 
 /* Tab 文案不换行，避免窄窗口下首个标签折行 */
 .tab {

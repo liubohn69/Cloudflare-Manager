@@ -88,6 +88,18 @@ Object.assign(CloudflareManager.prototype, {
                 id = page.account.id;
                 name = page.account.name;
             }
+        } else if (remark.type === 'tunnel') {
+            const searchId = (remark.id || '').toLowerCase().trim();
+            const searchName = (remark.name || '').toLowerCase().trim();
+            const tunnel = (this.tunnels || []).find(t => {
+                const tId = (t.id || '').toLowerCase().trim();
+                const tName = (t.name || '').toLowerCase().trim();
+                return tId === searchId || tName === searchId || tId === searchName || tName === searchName;
+            });
+            if (tunnel && tunnel.account) {
+                id = tunnel.account.id;
+                name = tunnel.account.name;
+            }
         }
 
         if (name) {
@@ -373,6 +385,16 @@ Object.assign(CloudflareManager.prototype, {
                                 value.accountId = page.account.id;
                                 value.accountName = page.account.name;
                             }
+                        } else if (value.type === 'tunnel') {
+                            const searchId = (value.id || '').toLowerCase().trim();
+                            const tunnel = (this.tunnels || []).find(t =>
+                                (t.id || '').toLowerCase() === searchId ||
+                                (t.name || '').toLowerCase() === searchId
+                            );
+                            if (tunnel && tunnel.account) {
+                                value.accountId = tunnel.account.id;
+                                value.accountName = tunnel.account.name;
+                            }
                         }
                     }
 
@@ -412,7 +434,8 @@ Object.assign(CloudflareManager.prototype, {
                 'zone': '🌐 域名',
                 'dns': '📡 DNS 记录',
                 'worker': '⚡ Workers',
-                'page': '📄 Pages'
+                'page': '📄 Pages',
+                'tunnel': '🔗 Tunnel'
             };
             filtered.forEach(remark => {
                 const account = this.resolveRemarkAccount(remark);
@@ -494,6 +517,7 @@ Object.assign(CloudflareManager.prototype, {
                 group.remarks.forEach(remark => {
                     const item = document.createElement('div');
                     item.className = 'remark-list-item';
+                    item.dataset.remarkType = remark.type || '';
 
                     const tagsHtml = remark.tags && remark.tags.length > 0
                         ? `<div class="remark-item-tags">${remark.tags.map(t => `<span class="remark-item-tag">${this.escapeHtml(t)}</span>`).join('')}</div>`
@@ -620,12 +644,14 @@ Object.assign(CloudflareManager.prototype, {
         const dnsEl = document.getElementById('dnsRemarksCount');
         const workerEl = document.getElementById('workerRemarksCount');
         const pageEl = document.getElementById('pageRemarksCount');
+        const tunnelEl = document.getElementById('tunnelRemarksCount');
 
         if (totalEl) totalEl.textContent = remarksArray.length;
         if (zoneEl) zoneEl.textContent = remarksArray.filter(r => r.type === 'zone').length;
         if (dnsEl) dnsEl.textContent = remarksArray.filter(r => r.type === 'dns').length;
         if (workerEl) workerEl.textContent = remarksArray.filter(r => r.type === 'worker').length;
         if (pageEl) pageEl.textContent = remarksArray.filter(r => r.type === 'page').length;
+        if (tunnelEl) tunnelEl.textContent = remarksArray.filter(r => r.type === 'tunnel').length;
     }
     ,
 
